@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Anggota Kelompok</title>
+
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f4f7fb;
+      }
+
+      header {
+        background: #2563eb;
+        color: white;
+        text-align: center;
+        padding: 25px;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 900px;
+        margin: auto;
+        padding: 20px;
+      }
+
+      .member-card {
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .member-card h2 {
+        color: #2563eb;
+      }
+
+      button {
+        background: #2563eb;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 10px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #1d4ed8;
+      }
+
+      .footer {
+        text-align: center;
+        margin-top: 30px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>👨‍💻 Anggota Kelompok</h1>
+
+      <p>ThreeLens Academy Team</p>
+    </header>
+
+    <div class="container">
+      <div class="member-card">
+        <h2>1. Diwata Mohta</h2>
+
+        <p>Frontend Developer & UI Designer</p>
+      </div>
+
+      <div class="member-card">
+        <h2>2. Nabhan Agung</h2>
+
+        <p>Backend Developer</p>
+      </div>
+
+      <div class="member-card">
+        <h2>3. M.Fathul Qorib Akbar</h2>
+
+        <p>Documentation & Testing</p>
+      </div>
+
+      <div class="footer">
+        <button onclick="goHome()">⬅ Back To Home</button>
+      </div>
+    </div>
+
+    <script>
+      function goHome() {
+        window.location.href = "website.html";
+      }
+    </script>
+  </body>
+</html>

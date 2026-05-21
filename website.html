@@ -1,0 +1,1458 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>ThreeLens Academy</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        background: #f4f7fb;
+        color: #333;
+      }
+
+      header {
+        background: #2563eb;
+        color: white;
+        text-align: center;
+        padding: 25px;
+      }
+
+      header h1 {
+        margin-bottom: 10px;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: auto;
+        padding: 20px;
+      }
+
+      .level-box {
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .level {
+        font-size: 28px;
+        color: #2563eb;
+        font-weight: bold;
+        margin-top: 10px;
+      }
+
+      .score-box {
+        margin-top: 15px;
+        background: #dbeafe;
+        padding: 10px;
+        border-radius: 10px;
+        font-weight: bold;
+      }
+
+      .menu {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 20px;
+      }
+
+      .card {
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .card h2 {
+        color: #2563eb;
+        margin-bottom: 15px;
+      }
+
+      button {
+        background: #2563eb;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 10px;
+        cursor: pointer;
+        margin-top: 10px;
+        margin-right: 5px;
+      }
+
+      button:hover {
+        background: #1d4ed8;
+      }
+
+      .small-btn {
+        padding: 6px 10px;
+        font-size: 12px;
+        background: #0ea5e9;
+      }
+
+      .small-btn:hover {
+        background: #0284c7;
+      }
+
+      textarea,
+      select,
+      input {
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+      }
+
+      textarea {
+        height: 100px;
+        resize: none;
+      }
+
+      .reading-text {
+        background: #eef4ff;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 10px;
+        line-height: 1.8;
+      }
+
+      .result {
+        margin-top: 10px;
+        font-weight: bold;
+        line-height: 1.7;
+      }
+
+      #chatBox {
+        margin-top: 20px;
+        background: #f8fafc;
+        padding: 15px;
+        border-radius: 10px;
+        min-height: 250px;
+        max-height: 350px;
+        overflow: auto;
+      }
+
+      .navbar {
+        background: #1e40af;
+        color: white;
+        padding: 15px 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .nav-buttons button {
+        margin-left: 10px;
+      }
+
+      .dark-mode {
+        background: #0f172a;
+        color: #f1f5f9;
+      }
+
+      .dark-mode header {
+        background: #111827;
+        color: white;
+      }
+
+      .dark-mode .navbar {
+        background: #020617;
+      }
+
+      .dark-mode .card,
+      .dark-mode .level-box,
+      .dark-mode .reading-text,
+      .dark-mode #chatBox {
+        background: #1e293b;
+        color: #f1f5f9;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+      }
+
+      .dark-mode textarea,
+      .dark-mode input,
+      .dark-mode select {
+        background: #334155;
+        color: white;
+        border: 1px solid #475569;
+      }
+
+      .dark-mode textarea::placeholder,
+      .dark-mode input::placeholder {
+        color: #cbd5e1;
+      }
+
+      .dark-mode .score-box {
+        background: #334155;
+        color: white;
+      }
+
+      .dark-mode button {
+        background: #3b82f6;
+      }
+
+      .dark-mode button:hover {
+        background: #2563eb;
+      }
+
+      .dark-mode footer {
+        color: #cbd5e1;
+      }
+
+      footer {
+        text-align: center;
+        padding: 20px;
+        color: #666;
+      }
+
+      /* =========================
+   RESPONSIVE MOBILE
+========================= */
+
+      @media screen and (max-width: 768px) {
+        .container {
+          width: 95%;
+          padding: 10px;
+        }
+
+        .menu {
+          grid-template-columns: 1fr;
+        }
+
+        .card {
+          padding: 15px;
+        }
+
+        header {
+          padding: 20px 10px;
+        }
+
+        header h1 {
+          font-size: 28px;
+        }
+
+        header p {
+          font-size: 14px;
+        }
+
+        .navbar {
+          flex-direction: column;
+          padding: 15px;
+        }
+
+        .nav-buttons {
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+
+        .nav-buttons button {
+          width: 100%;
+          margin-left: 0;
+        }
+
+        button {
+          width: 100%;
+          margin-right: 0;
+        }
+
+        .small-btn {
+          width: 100%;
+        }
+
+        textarea,
+        input,
+        select {
+          font-size: 16px;
+        }
+
+        #chatBox {
+          min-height: 200px;
+          max-height: 300px;
+        }
+
+        .level {
+          font-size: 22px;
+        }
+
+        .reading-text {
+          font-size: 14px;
+          line-height: 1.6;
+        }
+      }
+
+      /* =========================
+   EXTRA SMALL MOBILE
+========================= */
+
+      @media screen and (max-width: 480px) {
+        .card h2 {
+          font-size: 20px;
+        }
+
+        button {
+          padding: 12px;
+          font-size: 14px;
+        }
+
+        #chatBox div {
+          max-width: 95% !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>ThreeLens Academy</h1>
+
+      <p>Belajar Bahasa Inggris Interaktif Dengan AI</p>
+    </header>
+
+    <nav class="navbar">
+      <div class="nav-buttons">
+        <button onclick="openLearningPage()">Learning</button>
+
+        <button onclick="openMembersPage()">Kelompok</button>
+
+        <button onclick="toggleTheme()">🌙 Theme</button>
+      </div>
+    </nav>
+
+    <div class="container">
+      <!-- LEVEL -->
+      <div class="level-box">
+        <h2>Level Kemampuan Kamu</h2>
+
+        <div class="level" id="userLevel">Beginner</div>
+
+        <div class="score-box">
+          Score:
+          <span id="score">0</span>
+        </div>
+      </div>
+
+      <div class="menu">
+        <!-- READING -->
+        <div class="card">
+          <h2>📖 Reading Lesson</h2>
+
+          <div class="reading-text" id="readingText">Loading reading...</div>
+
+          <button
+            class="small-btn"
+            id="translateBtn"
+            onclick="toggleTranslation()"
+          >
+            🌎 Show Translation
+          </button>
+
+          <div
+            class="reading-text"
+            id="translatedStory"
+            style="display: none; margin-top: 10px"
+          ></div>
+
+          <input
+            type="text"
+            id="readingAnswer"
+            placeholder="Answer in English..."
+          />
+
+          <button onclick="checkReading()">Submit</button>
+
+          <button onclick="loadRandomReading()">Next Question</button>
+
+          <div class="result" id="readingResult"></div>
+        </div>
+
+        <!-- LEARNING -->
+        <div class="card">
+          <h2>📚 Learning Center</h2>
+
+          <div class="reading-text">
+            Belajar grammar, pronunciation, tense, dan materi dasar bahasa
+            Inggris melalui episode video interaktif.
+          </div>
+
+          <button onclick="openLearningPage()">Open Learning Page</button>
+        </div>
+
+        <!-- SPEAKING -->
+        <div class="card">
+          <h2>🎤 Speaking AI Practice</h2>
+
+          <div id="targetSentence" class="reading-text">
+            I love learning English every day.
+          </div>
+
+          <button onclick="generateSpeakingTask()">🎲 New Question</button>
+          <button onclick="startSpeak()">🎤 Start Speaking</button>
+
+          <div id="liveText" style="color: gray; margin-top: 10px"></div>
+
+          <div id="resultSpeak" class="result"></div>
+
+          <div id="hintBox" style="margin-top: 10px; color: #f59e0b"></div>
+        </div>
+
+        <!-- TRANSLATOR -->
+        <div class="card">
+          <h2>🌎 AI Translator</h2>
+
+          <select id="translateMode">
+            <option value="en-id">English → Indonesia</option>
+
+            <option value="id-en">Indonesia → English</option>
+          </select>
+
+          <textarea
+            id="translateInput"
+            placeholder="Type sentence..."
+          ></textarea>
+
+          <button onclick="translateText()">Translate</button>
+
+          <button onclick="speakTranslation()">🔊 Speak</button>
+
+          <button onclick="copyTranslation()">📋 Copy</button>
+
+          <div
+            class="reading-text"
+            id="translateResult"
+            style="margin-top: 15px"
+          >
+            Translation result...
+          </div>
+        </div>
+      </div>
+
+      <!-- AI TUTOR -->
+      <div class="card" style="margin-top: 30px">
+        <h2>🤖 English AI Tutor</h2>
+
+        <p>Pilih mode belajar lalu berinteraksi langsung dengan AI.</p>
+
+        <select id="modeSelect">
+          <option value="reading">Reading</option>
+
+          <option value="learning">Learning</option>
+
+          <option value="speaking">Speaking</option>
+        </select>
+
+        <button onclick="startInteraction()">Start Session</button>
+
+        <div id="chatBox"></div>
+
+        <textarea id="userInput" placeholder="Tulis jawaban kamu..."></textarea>
+
+        <button onclick="sendMessage()">Send</button>
+
+        <button onclick="voiceInput()">🎤 Voice Input</button>
+      </div>
+    </div>
+
+    <footer>ThreeLens Academy © 2026</footer>
+
+    <script>
+      let score = 0;
+      let level = "Beginner";
+
+      let currentMode = "";
+      let currentQuestion = "";
+
+      let currentReading = {};
+      let translationVisible = false;
+
+      // =========================
+      // LEVELS
+      // =========================
+
+      const levels = [
+        {
+          name: "Beginner",
+          speaking: "I love learning English.",
+          learning:
+            "Simple Present Tense digunakan untuk aktivitas sehari-hari.",
+        },
+
+        {
+          name: "Intermediate",
+          speaking: "I am improving my English everyday.",
+          learning: "Past Tense digunakan untuk aktivitas yang sudah terjadi.",
+        },
+
+        {
+          name: "Advanced",
+          speaking: "English communication skills are essential.",
+          learning: "Advanced grammar focuses on complex structures.",
+        },
+      ];
+
+      // =========================
+      // UPDATE LEVEL
+      // =========================
+
+      function updateLevel() {
+        if (score >= 100) level = "Master";
+        else if (score >= 80) level = "Advanced";
+        else if (score >= 40) level = "Intermediate";
+        else level = "Beginner";
+
+        document.getElementById("userLevel").innerText = level;
+        document.getElementById("score").innerText = score;
+
+        const current = levels.find((l) => l.name === level);
+
+        // ❌ jangan akses element yang tidak ada
+        if (current) {
+          console.log("Level:", current.name);
+        }
+      }
+
+      // =========================
+      // RANDOM READING TYPES
+      // =========================
+
+      const readingTemplates = [
+        {
+          type: "complete",
+
+          create: (story) => {
+            const words = story.split(" ");
+
+            const missingWord = words[2] || words[0];
+
+            const questionStory = story.replace(missingWord, "_____");
+
+            return {
+              story: questionStory,
+
+              answer: missingWord.toLowerCase(),
+
+              question: "Complete the missing word.",
+
+              explanation: `Kata yang hilang adalah "${missingWord}". Perhatikan susunan kalimat dan arti cerita.`,
+            };
+          },
+        },
+
+        {
+          type: "meaning",
+
+          create: (story) => {
+            const firstWord = story.split(" ")[0];
+
+            return {
+              story: story,
+
+              answer: firstWord.toLowerCase(),
+
+              question: "What is the first keyword in the story?",
+
+              explanation: `Keyword utama pada cerita adalah "${firstWord}". Biasanya kata awal menunjukkan subject utama.`,
+            };
+          },
+        },
+
+        {
+          type: "daily",
+
+          create: (story) => {
+            return {
+              story: story,
+
+              answer: "yes",
+
+              question: "Is this story about daily life? (Answer: yes/no)",
+
+              explanation: `Cerita ini membahas aktivitas atau kehidupan sehari-hari sehingga jawaban yang benar adalah "yes".`,
+            };
+          },
+        },
+      ];
+
+      // =========================
+      // RANDOM READING API
+      // =========================
+
+      async function loadRandomReading() {
+        translationVisible = false;
+
+        document.getElementById("translateBtn").innerHTML =
+          "🌎 Show Translation";
+        const readingBox = document.getElementById("readingText");
+        const resultBox = document.getElementById("readingResult");
+
+        document.getElementById("readingAnswer").value = "";
+        document.getElementById("translatedStory").style.display = "none";
+
+        translationVisible = false;
+
+        document.getElementById("translateBtn").innerHTML =
+          "🌎 Show Translation";
+        resultBox.innerHTML = "";
+
+        readingBox.innerHTML = "🔄 Loading real article...";
+
+        try {
+          const response = await fetch(
+            "https://en.wikipedia.org/api/rest_v1/page/random/summary",
+          );
+
+          const data = await response.json();
+
+          const story = data.extract || "No content";
+
+          const randomTemplate =
+            readingTemplates[
+              Math.floor(Math.random() * readingTemplates.length)
+            ];
+
+          currentReading = randomTemplate.create(story);
+
+          readingBox.innerHTML = `
+      <b>Topic:</b> ${data.title}
+      <br><br>
+      "${currentReading.story}"
+      <br><br>
+      <b>Question:</b> ${currentReading.question}
+      <br><br>
+      <small style="color:#666;">💡 Answer in English</small>
+    `;
+        } catch (error) {
+          console.log(error);
+
+          const offlineStories = [
+            "My mother cooks breakfast every morning.",
+            "I go to school with my best friend.",
+            "We play football after school everyday.",
+            "My father drinks coffee before work.",
+          ];
+
+          const story =
+            offlineStories[Math.floor(Math.random() * offlineStories.length)];
+
+          const randomTemplate =
+            readingTemplates[
+              Math.floor(Math.random() * readingTemplates.length)
+            ];
+
+          currentReading = randomTemplate.create(story);
+
+          readingBox.innerHTML = `
+      <b>Offline Story:</b>
+      <br><br>
+      "${currentReading.story}"
+      <br><br>
+      <b>Question:</b> ${currentReading.question}
+    `;
+        }
+      }
+
+      loadRandomReading();
+
+      // =========================
+      // TRANSLATE STORY
+      // =========================
+
+      async function toggleTranslation() {
+        const box = document.getElementById("translatedStory");
+        const btn = document.getElementById("translateBtn");
+
+        // HIDE
+        if (translationVisible) {
+          box.style.display = "none";
+
+          btn.innerHTML = "🌎 Show Translation";
+
+          translationVisible = false;
+
+          return;
+        }
+
+        // SHOW
+        box.style.display = "block";
+
+        btn.innerHTML = "❌ Hide Translation";
+
+        box.innerHTML = "🔄 Translating...";
+
+        try {
+          const response = await fetch(
+            `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=id&dt=t&q=${encodeURIComponent(currentReading.story)}`,
+          );
+
+          const data = await response.json();
+
+          let translated = "";
+
+          data[0].forEach((item) => {
+            translated += item[0];
+          });
+
+          box.innerHTML = `
+      <b>Arti Indonesia:</b>
+      <br><br>
+      ${translated}
+    `;
+
+          translationVisible = true;
+        } catch (error) {
+          box.innerHTML = "❌ Translation failed";
+        }
+      }
+
+      // =========================
+      // CHECK READING
+      // =========================
+
+      function checkReading() {
+        const answer = document
+          .getElementById("readingAnswer")
+          .value.toLowerCase()
+          .trim();
+
+        const result = document.getElementById("readingResult");
+
+        if (answer === "") {
+          result.innerHTML = "⚠️ Please answer first";
+
+          return;
+        }
+
+        if (answer.includes(currentReading.answer)) {
+          result.innerHTML = `
+
+      ✅ Correct Answer
+
+      <br><br>
+
+      <b>Your Answer:</b>
+
+      <br>
+
+      ${answer}
+
+      <br><br>
+
+      <b>Correct Answer:</b>
+
+      <br>
+
+      ${currentReading.answer}
+
+      <br><br>
+
+      <b>Penjelasan:</b>
+
+      <br>
+
+      ${currentReading.explanation}
+
+    `;
+
+          score += 20;
+        } else {
+          result.innerHTML = `
+
+      ❌ Wrong Answer
+
+      <br><br>
+
+      <b>Your Answer:</b>
+
+      <br>
+
+      ${answer}
+
+      <br><br>
+
+      <b>Correct Answer:</b>
+
+      <br>
+
+      ${currentReading.answer}
+
+      <br><br>
+
+      <b>Penjelasan:</b>
+
+      <br>
+
+      ${currentReading.explanation}
+
+    `;
+        }
+
+        updateLevel();
+      }
+
+      // =========================
+      // LEARNING
+      // =========================
+
+      function nextLearning() {
+        score += 10;
+
+        updateLevel();
+
+        alert("Materi berikutnya berhasil dibuka!");
+      }
+
+      // =========================
+      // GOOGLE TRANSLATE
+      // =========================
+
+      async function translateText() {
+        const input = document.getElementById("translateInput").value.trim();
+
+        const resultBox = document.getElementById("translateResult");
+
+        const mode = document.getElementById("translateMode").value;
+
+        if (input === "") {
+          resultBox.innerText = "⚠️ Please type something";
+
+          return;
+        }
+
+        resultBox.innerText = "🔄 Translating...";
+
+        let source = "en";
+        let target = "id";
+
+        if (mode === "id-en") {
+          source = "id";
+          target = "en";
+        }
+
+        try {
+          const response = await fetch(
+            `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${source}&tl=${target}&dt=t&q=${encodeURIComponent(input)}`,
+          );
+
+          const data = await response.json();
+
+          let translatedText = "";
+
+          data[0].forEach((item) => {
+            translatedText += item[0];
+          });
+
+          resultBox.innerText = translatedText;
+        } catch (error) {
+          resultBox.innerText = "❌ Translation Error";
+        }
+      }
+
+      // =========================
+      // SPEAK TRANSLATION
+      // =========================
+
+      function speakTranslation() {
+        const text = document.getElementById("translateResult").innerText;
+
+        const speech = new SpeechSynthesisUtterance(text);
+
+        speech.lang = "id-ID";
+
+        window.speechSynthesis.speak(speech);
+      }
+
+      // =========================
+      // COPY TRANSLATION
+      // =========================
+
+      function copyTranslation() {
+        const text = document.getElementById("translateResult").innerText;
+
+        navigator.clipboard.writeText(text);
+
+        alert("Translation copied!");
+      }
+
+      // =========================
+      // AI TUTOR
+      // =========================
+
+      function startInteraction() {
+        currentMode = document.getElementById("modeSelect").value;
+
+        document.getElementById("chatBox").innerHTML = "";
+
+        if (currentMode === "reading") {
+          currentQuestion = "My hobby is playing basketball every Sunday.";
+
+          addBotMessage("📖 Translate this sentence:");
+
+          addBotMessage(currentQuestion);
+        } else if (currentMode === "learning") {
+          addBotMessage("📚 Make your own English sentence.");
+        } else if (currentMode === "speaking") {
+          currentQuestion = "I enjoy studying English with AI.";
+
+          addBotMessage("🎤 Say this sentence:");
+
+          addBotMessage(currentQuestion);
+
+          speakText(currentQuestion);
+        }
+      }
+
+      // =========================
+      // SEND MESSAGE
+      // =========================
+
+      function sendMessage() {
+        const input = document.getElementById("userInput");
+        const text = input.value.trim();
+
+        if (text === "") return;
+
+        addUserMessage(text);
+
+        checkAnswer(text);
+
+        input.value = "";
+      }
+
+      // =========================
+      // CHECK ANSWER
+      // =========================
+
+      const systemPrompt = `
+You are an English tutor AI like Duolingo.
+
+Rules:
+- Always respond in a friendly, short, interactive way
+- Correct user's English mistakes
+- Ask follow-up questions
+- Encourage user to continue speaking
+- Mix English + a little Indonesian if needed
+- Keep response under 3-5 sentences
+`;
+
+      let conversationHistory = [];
+
+      async function checkAnswer(text) {
+        addBotMessage("🤖 Thinking...");
+
+        let modePrompt = "";
+
+        // =========================
+        // MODE PROMPT
+        // =========================
+
+        if (currentMode === "reading") {
+          modePrompt = `
+    You are a Reading English Tutor.
+
+    Your task:
+    - Help user understand stories
+    - Ask comprehension questions
+    - Correct grammar
+    - Explain vocabulary simply
+    - Always ask 1 follow-up question
+    - Friendly and interactive
+    `;
+        } else if (currentMode === "learning") {
+          modePrompt = `
+    You are an English Grammar Teacher.
+
+    Your task:
+    - Teach grammar and vocabulary
+    - Correct user mistakes
+    - Explain tense simply
+    - Give mini exercises
+    - Always ask 1 follow-up question
+    - Friendly like Duolingo AI
+    `;
+        } else if (currentMode === "speaking") {
+          modePrompt = `
+    You are a Pronunciation Coach.
+
+    Your task:
+    - Help speaking practice
+    - Encourage confidence
+    - Correct pronunciation mistakes
+    - Keep conversation natural
+    - Always ask 1 follow-up question
+    `;
+        }
+
+        try {
+          const response = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`,
+
+            {
+              method: "POST",
+
+              headers: {
+                "Content-Type": "application/json",
+              },
+
+              body: JSON.stringify({
+                contents: [
+                  ...conversationHistory,
+
+                  {
+                    role: "user",
+
+                    parts: [
+                      {
+                        text: `
+${modePrompt}
+
+User:
+${text}
+                  `,
+                      },
+                    ],
+                  },
+                ],
+              }),
+            },
+          );
+
+          const data = await response.json();
+
+          const aiText =
+            data?.candidates?.[0]?.content?.parts?.[0]?.text ||
+            "AI tidak merespon.";
+
+          // =========================
+          // REMOVE THINKING MESSAGE
+          // =========================
+
+          const chatBox = document.getElementById("chatBox");
+
+          const messages = chatBox.querySelectorAll("div");
+
+          if (messages.length) {
+            const last = messages[messages.length - 1];
+
+            if (last.innerText.includes("Thinking")) {
+              last.remove();
+            }
+          }
+
+          // =========================
+          // SAVE MEMORY
+          // =========================
+
+          conversationHistory.push({
+            role: "user",
+            parts: [{ text: text }],
+          });
+
+          conversationHistory.push({
+            role: "model",
+            parts: [{ text: aiText }],
+          });
+
+          // =========================
+          // AI TYPING EFFECT
+          // =========================
+
+          typeBotMessage(aiText);
+
+          // =========================
+          // AI VOICE RESPONSE
+          // =========================
+
+          speakText(aiText);
+        } catch (err) {
+          console.log(err);
+
+          addBotMessage("❌ AI error / API key salah");
+        }
+      }
+
+      // =========================
+      // AI TYPING EFFECT
+      // =========================
+
+      function typeBotMessage(message) {
+        const chatBox = document.getElementById("chatBox");
+
+        const div = document.createElement("div");
+
+        div.style.background = "#dbeafe";
+        div.style.padding = "10px";
+        div.style.borderRadius = "10px";
+        div.style.marginBottom = "10px";
+        div.style.width = "fit-content";
+        div.style.maxWidth = "80%";
+
+        chatBox.appendChild(div);
+
+        let index = 0;
+
+        const typing = setInterval(() => {
+          div.innerHTML = message.slice(0, index);
+
+          index++;
+
+          chatBox.scrollTop = chatBox.scrollHeight;
+
+          if (index > message.length) {
+            clearInterval(typing);
+          }
+        }, 20);
+      }
+
+      typeBotMessage();
+
+      function addBotMessage(message) {
+        const chatBox = document.getElementById("chatBox");
+
+        chatBox.innerHTML += `
+    <div style="
+      background:#dbeafe;
+      padding:10px;
+      border-radius:10px;
+      margin-bottom:10px;
+      width:fit-content;
+      max-width:80%;
+    ">
+      ${message}
+    </div>
+  `;
+
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }
+
+      // =========================
+      // USER MESSAGE
+      // =========================
+
+      function addUserMessage(message) {
+        const chatBox = document.getElementById("chatBox");
+
+        chatBox.innerHTML += `
+
+    <div style="
+      background:#2563eb;
+      color:white;
+      padding:10px;
+      border-radius:10px;
+      margin-bottom:10px;
+      margin-left:auto;
+      width:fit-content;
+      max-width:80%;
+    ">
+      ${message}
+    </div>
+
+  `;
+
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }
+
+      // =========================
+      // TEXT TO SPEECH
+      // =========================
+
+      function speakText(text) {
+        const speech = new SpeechSynthesisUtterance(text);
+
+        speech.lang = "en-US";
+
+        window.speechSynthesis.speak(speech);
+      }
+
+      // =========================
+      // VOICE INPUT
+      // =========================
+
+      function startSpeak() {
+        const SpeechRecognition =
+          window.SpeechRecognition || window.webkitSpeechRecognition;
+
+        if (!SpeechRecognition) {
+          alert("Browser tidak support Speech Recognition");
+          return;
+        }
+
+        const recognition = new SpeechRecognition();
+
+        recognition.lang = "en-US";
+        recognition.interimResults = true;
+        recognition.continuous = false;
+
+        document.getElementById("hintBox").innerHTML = "🎤 Speak now...";
+
+        let finalText = "";
+
+        recognition.start();
+
+        recognition.onresult = (event) => {
+          finalText = Array.from(event.results)
+            .map((r) => r[0].transcript)
+            .join("");
+
+          document.getElementById("liveText").innerText = finalText;
+        };
+
+        recognition.onerror = () => {
+          document.getElementById("resultSpeak").innerHTML =
+            "❌ Speech error, coba lagi";
+        };
+
+        recognition.onend = () => {
+          if (!finalText) {
+            document.getElementById("resultSpeak").innerHTML =
+              "❌ Tidak ada suara terdeteksi";
+            return;
+          }
+
+          checkSpeaking(finalText);
+        };
+      }
+
+      // =========================
+      // VOICE INPUT AI TUTOR
+      // =========================
+
+      function voiceInput() {
+        const SpeechRecognition =
+          window.SpeechRecognition || window.webkitSpeechRecognition;
+
+        if (!SpeechRecognition) {
+          alert("Browser tidak support voice input");
+          return;
+        }
+
+        const recognition = new SpeechRecognition();
+
+        recognition.lang = "en-US";
+
+        // FIX
+        recognition.interimResults = true;
+        recognition.continuous = false;
+
+        const inputBox = document.getElementById("userInput");
+
+        let finalTranscript = "";
+
+        // STYLE RECORDING
+        inputBox.style.border = "2px solid #2563eb";
+        inputBox.style.background = "#eff6ff";
+        inputBox.placeholder = "🎤 Listening...";
+
+        recognition.start();
+
+        recognition.onresult = (event) => {
+          let transcript = "";
+
+          for (let i = 0; i < event.results.length; i++) {
+            transcript += event.results[i][0].transcript + " ";
+
+            // hasil final
+            if (event.results[i].isFinal) {
+              finalTranscript += event.results[i][0].transcript + " ";
+            }
+          }
+
+          // realtime text abu abu
+          inputBox.value = transcript;
+          inputBox.style.color = "gray";
+        };
+
+        recognition.onend = () => {
+          // hasil final jadi hitam
+          inputBox.value = finalTranscript.trim();
+
+          inputBox.style.color = "black";
+          inputBox.style.border = "1px solid #ccc";
+          inputBox.style.background = "white";
+          inputBox.placeholder = "Tulis jawaban kamu...";
+        };
+
+        recognition.onerror = () => {
+          inputBox.style.border = "1px solid red";
+          inputBox.placeholder = "❌ Voice error";
+        };
+      }
+
+      // =========================
+      // GEMINI CONFIG
+      // =========================
+      const GEMINI_API_KEY = "";
+
+      let targetSentence = "I love learning English every day.";
+
+      // =========================
+      // GENERATE RANDOM SPEAKING TASK (FIXED + MORE RANDOM)
+      // =========================
+      async function generateSpeakingTask() {
+        const box = document.getElementById("targetSentence");
+
+        box.innerText = "🔄 Loading AI question...";
+
+        const topics = [
+          "daily life",
+          "school",
+          "hobby",
+          "future plan",
+          "friendship",
+          "food",
+          "technology",
+          "travel",
+        ];
+
+        const randomTopic = topics[Math.floor(Math.random() * topics.length)];
+
+        try {
+          const response = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                contents: [
+                  {
+                    parts: [
+                      {
+                        text: `Generate ONE simple English sentence about ${randomTopic}. max 10 words. only sentence.`,
+                      },
+                    ],
+                  },
+                ],
+              }),
+            },
+          );
+
+          const data = await response.json();
+
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+
+          if (!text) throw new Error("Empty AI response");
+
+          targetSentence = text;
+          box.innerText = targetSentence;
+
+          document.getElementById("liveText").innerText = "";
+          document.getElementById("resultSpeak").innerHTML = "";
+          document.getElementById("hintBox").innerHTML =
+            "💡 Klik Start Speaking lalu ulangi kalimat";
+        } catch (err) {
+          console.log(err);
+
+          // fallback aman
+          const fallback = [
+            "I go to school every morning",
+            "I like playing football",
+            "I study English every day",
+            "My hobby is reading books",
+          ];
+
+          targetSentence =
+            fallback[Math.floor(Math.random() * fallback.length)];
+
+          box.innerText = targetSentence;
+        }
+      }
+
+      // =========================
+      // CHECK SPEAKING (FIXED STABLE AI RESPONSE)
+      // =========================
+
+      function checkSpeaking(userText) {
+        const resultBox = document.getElementById("resultSpeak");
+        const hintBox = document.getElementById("hintBox");
+
+        const accuracy = calculateAccuracy(targetSentence, userText);
+
+        let status = "";
+        let hint = "";
+
+        if (accuracy >= 85) {
+          status = "🟢 Excellent";
+          hint = "Pronunciation sangat bagus!";
+          score += 20;
+        } else if (accuracy >= 60) {
+          status = "🟡 Good";
+          hint = "Coba perbaiki beberapa kata kecil";
+          score += 10;
+        } else {
+          status = "🔴 Try Again";
+          hint = "Perhatikan kata dan pronunciation lebih pelan";
+        }
+
+        resultBox.innerHTML = `
+    <b>🎯 Target:</b> ${targetSentence}<br><br>
+    <b>🗣 You said:</b> ${userText}<br><br>
+
+    <b>📊 Accuracy:</b> ${accuracy}%<br>
+    <b>Status:</b> ${status}<br><br>
+
+    <b>💡 Feedback:</b> ${hint}
+  `;
+
+        hintBox.innerHTML = "🎧 Keep practicing!";
+
+        updateLevel();
+      }
+
+      function calculateAccuracy(target, user) {
+        // bersihkan tanda baca & lowercase
+        const cleanText = (text) => {
+          return text
+            .toLowerCase()
+            .replace(/[.,!?]/g, "")
+            .replace(/\s+/g, " ")
+            .trim();
+        };
+
+        const targetWords = cleanText(target).split(" ");
+        const userWords = cleanText(user).split(" ");
+
+        let correct = 0;
+
+        targetWords.forEach((word, index) => {
+          // exact match
+          if (userWords[index] === word) {
+            correct++;
+          }
+
+          // toleransi everyday vs every day
+          else if (word === "every" && userWords[index] === "everyday") {
+            correct += 2;
+          }
+        });
+
+        let accuracy = Math.round((correct / targetWords.length) * 100);
+
+        // max 100
+        if (accuracy > 100) accuracy = 100;
+
+        return accuracy;
+      }
+
+      function toggleTheme() {
+        document.body.classList.toggle("dark-mode");
+      }
+
+      function openLearningPage() {
+        window.location.href = "learning.html";
+      }
+
+      function openMembersPage() {
+        window.location.href = "members.html";
+      }
+    </script>
+  </body>
+</html>
